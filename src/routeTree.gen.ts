@@ -9,50 +9,45 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AuthedRouteImport } from './routes/_authed'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ApiVersionsRouteImport } from './routes/api/versions'
-import { Route as ApiMusicRouteImport } from './routes/api/music'
-import { Route as ApiDevStatsRouteImport } from './routes/api/dev-stats'
-import { Route as ApiDevChatRouteImport } from './routes/api/dev-chat'
-import { Route as ApiDevActionRouteImport } from './routes/api/dev-action'
-import { Route as ApiChatRouteImport } from './routes/api/chat'
-import { Route as AuthedChatRouteImport } from './routes/_authed/chat'
+import { Route as AuthedRouteImport } from './routes/_authed'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthedArchitectCityRouteImport } from './routes/_authed/architect-city'
+import { Route as AuthedChatRouteImport } from './routes/_authed/chat'
+import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as ApiDevActionRouteImport } from './routes/api/dev-action'
+import { Route as ApiDevChatRouteImport } from './routes/api/dev-chat'
+import { Route as ApiDevStatsRouteImport } from './routes/api/dev-stats'
+import { Route as ApiMusicRouteImport } from './routes/api/music'
+import { Route as ApiVersionsRouteImport } from './routes/api/versions'
 
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthedRoute = AuthedRouteImport.update({
   id: '/_authed',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiVersionsRoute = ApiVersionsRouteImport.update({
-  id: '/api/versions',
-  path: '/api/versions',
-  getParentRoute: () => rootRouteImport,
+const AuthedArchitectCityRoute = AuthedArchitectCityRouteImport.update({
+  id: '/architect-city',
+  path: '/architect-city',
+  getParentRoute: () => AuthedRoute,
 } as any)
-const ApiMusicRoute = ApiMusicRouteImport.update({
-  id: '/api/music',
-  path: '/api/music',
-  getParentRoute: () => rootRouteImport,
+const AuthedChatRoute = AuthedChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
+  getParentRoute: () => AuthedRoute,
 } as any)
-const ApiDevStatsRoute = ApiDevStatsRouteImport.update({
-  id: '/api/dev-stats',
-  path: '/api/dev-stats',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiDevChatRoute = ApiDevChatRouteImport.update({
-  id: '/api/dev-chat',
-  path: '/api/dev-chat',
+const ApiChatRoute = ApiChatRouteImport.update({
+  id: '/api/chat',
+  path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiDevActionRoute = ApiDevActionRouteImport.update({
@@ -60,20 +55,25 @@ const ApiDevActionRoute = ApiDevActionRouteImport.update({
   path: '/api/dev-action',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiChatRoute = ApiChatRouteImport.update({
-  id: '/api/chat',
-  path: '/api/chat',
+const ApiDevChatRoute = ApiDevChatRouteImport.update({
+  id: '/api/dev-chat',
+  path: '/api/dev-chat',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthedChatRoute = AuthedChatRouteImport.update({
-  id: '/chat',
-  path: '/chat',
-  getParentRoute: () => AuthedRoute,
+const ApiDevStatsRoute = ApiDevStatsRouteImport.update({
+  id: '/api/dev-stats',
+  path: '/api/dev-stats',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AuthedArchitectCityRoute = AuthedArchitectCityRouteImport.update({
-  id: '/architect-city',
-  path: '/architect-city',
-  getParentRoute: () => AuthedRoute,
+const ApiMusicRoute = ApiMusicRouteImport.update({
+  id: '/api/music',
+  path: '/api/music',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiVersionsRoute = ApiVersionsRouteImport.update({
+  id: '/api/versions',
+  path: '/api/versions',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -168,11 +168,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authed': {
@@ -182,39 +182,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/versions': {
-      id: '/api/versions'
-      path: '/api/versions'
-      fullPath: '/api/versions'
-      preLoaderRoute: typeof ApiVersionsRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_authed/architect-city': {
+      id: '/_authed/architect-city'
+      path: '/architect-city'
+      fullPath: '/architect-city'
+      preLoaderRoute: typeof AuthedArchitectCityRouteImport
+      parentRoute: typeof AuthedRoute
     }
-    '/api/music': {
-      id: '/api/music'
-      path: '/api/music'
-      fullPath: '/api/music'
-      preLoaderRoute: typeof ApiMusicRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_authed/chat': {
+      id: '/_authed/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof AuthedChatRouteImport
+      parentRoute: typeof AuthedRoute
     }
-    '/api/dev-stats': {
-      id: '/api/dev-stats'
-      path: '/api/dev-stats'
-      fullPath: '/api/dev-stats'
-      preLoaderRoute: typeof ApiDevStatsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/dev-chat': {
-      id: '/api/dev-chat'
-      path: '/api/dev-chat'
-      fullPath: '/api/dev-chat'
-      preLoaderRoute: typeof ApiDevChatRouteImport
+    '/api/chat': {
+      id: '/api/chat'
+      path: '/api/chat'
+      fullPath: '/api/chat'
+      preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/dev-action': {
@@ -224,26 +217,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiDevActionRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/chat': {
-      id: '/api/chat'
-      path: '/api/chat'
-      fullPath: '/api/chat'
-      preLoaderRoute: typeof ApiChatRouteImport
+    '/api/dev-chat': {
+      id: '/api/dev-chat'
+      path: '/api/dev-chat'
+      fullPath: '/api/dev-chat'
+      preLoaderRoute: typeof ApiDevChatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authed/chat': {
-      id: '/_authed/chat'
-      path: '/chat'
-      fullPath: '/chat'
-      preLoaderRoute: typeof AuthedChatRouteImport
-      parentRoute: typeof AuthedRoute
+    '/api/dev-stats': {
+      id: '/api/dev-stats'
+      path: '/api/dev-stats'
+      fullPath: '/api/dev-stats'
+      preLoaderRoute: typeof ApiDevStatsRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authed/architect-city': {
-      id: '/_authed/architect-city'
-      path: '/architect-city'
-      fullPath: '/architect-city'
-      preLoaderRoute: typeof AuthedArchitectCityRouteImport
-      parentRoute: typeof AuthedRoute
+    '/api/music': {
+      id: '/api/music'
+      path: '/api/music'
+      fullPath: '/api/music'
+      preLoaderRoute: typeof ApiMusicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/versions': {
+      id: '/api/versions'
+      path: '/api/versions'
+      fullPath: '/api/versions'
+      preLoaderRoute: typeof ApiVersionsRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
