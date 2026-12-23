@@ -16,7 +16,7 @@ export const MODE_META: Record<
   { label: string; icon: any; desc: string }
 > = {
   fast: { label: "Rápido", icon: Zap, desc: "Respuestas ágiles y breves" },
-  groq: { label: "Groq ⚡", icon: Rocket, desc: "Ilimitado · gratis · ultra rápido (Llama 3.3 70B)" },
+  groq: { label: "Groq ⚡", icon: Rocket, desc: "Llama 3.3 70B · requiere clave válida · límites de Groq" },
   pro: { label: "Pro", icon: Sparkles, desc: "Respuestas balanceadas y pulidas" },
   expert: { label: "Experto", icon: Telescope, desc: "Análisis profundo, nivel senior" },
   think: { label: "Pensar más", icon: Brain, desc: "Razonamiento extendido paso a paso" },

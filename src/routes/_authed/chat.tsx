@@ -40,6 +40,7 @@ import {
 } from "@/hooks/use-voice";
 import { offlineRespond, offlineFallbackMessage, rememberAnswer } from "@/lib/offline-brain";
 import type { FileUIPart } from "ai";
+import { normalizeChatHistory, chatErrorMessage } from "@/lib/chat-history";
 
 export const Route = createFileRoute("/_authed/chat")({
   component: ChatPage,
@@ -111,7 +112,7 @@ function ChatPage() {
         .reverse()
         .map((row) => row.content as unknown as UIMessage)
         .filter((m) => m && m.role && Array.isArray(m.parts));
-      setInitialMessages(msgs);
+      setInitialMessages(normalizeChatHistory(msgs));
       setHistoryLoaded(true);
     })();
     return () => {
@@ -159,17 +160,11 @@ function ChatInner({
   setMode: (m: VeymarMode) => void;
   onSignOut: () => void;
 }) {
-  const { messages, sendMessage, status, setMessages } = useChat({
+  const { messages, sendMessage, status, setMessages, error, regenerate, stop: stopResponse } = useChat({
     messages: initialMessages,
     transport,
     onError: (err) => {
-      console.error(err);
-      const msg = (err as any)?.message || "";
-      if (msg.toLowerCase().includes("payment") || msg.includes("402") || msg.toLowerCase().includes("credits")) {
-        toast.error("Núcleo sin créditos de IA. Añada créditos en Ajustes → Workspace → Uso.", { duration: 6000 });
-      } else {
-        toast.error("VEYMAR ha encontrado una anomalía. Reintenta.");
-      }
+      toast.error(chatErrorMessage(err), { duration: 6000 });
     },
   });
 
@@ -451,7 +446,7 @@ function ChatInner({
                   <div className="text-[10px] uppercase tracking-[0.3em] text-primary mb-2">Capacidades activas</div>
                   <ul className="text-xs text-muted-foreground space-y-1">
                     <li>• Reloj y fecha en tiempo real</li>
-                    <li>• Generación de imágenes (Nano Banana 2)</li>
+                    <li>• Imágenes con GPT Image 2.5 Sunburst</li>
                     <li>• Voz masculina, fluida y natural</li>
                     <li>• Modelo optimizado: rápido y bajo en datos</li>
                   </ul>
@@ -501,10 +496,10 @@ function ChatInner({
                             </div>
                           );
                         }
-                        if (out?.error) {
+                        if (out?.error || p.state === "output-error") {
                           return (
                             <div key={i} className="text-xs text-destructive px-1">
-                              No pude generar la imagen: {out.error}
+                              No pude generar la imagen: {out?.error ?? p.errorText}
                             </div>
                           );
                         }
@@ -564,6 +559,13 @@ function ChatInner({
       </Conversation>
 
       <div className="relative z-10 mx-auto w-full max-w-3xl px-4 pb-6 sm:px-6">
+        {error && (
+          <div role="alert" className="mb-3 rounded-xl border border-destructive/40 bg-background p-3 text-sm">
+            <p>{chatErrorMessage(error)}</p>
+            <Button type="button" variant="outline" size="sm" className="mt-2" onClick={() => void regenerate()} disabled={isWorking}>Reintentar respuesta</Button>
+          </div>
+        )}
+        {isWorking && <Button type="button" variant="outline" size="sm" className="mb-2" onClick={() => void stopResponse()}>Detener respuesta</Button>}
         <PromptInput onSubmit={handleSubmit} className="glass panel-glow rounded-2xl">
           {attachments.length > 0 && (
             <div className="flex flex-wrap gap-2 px-3 pt-3">
